@@ -75,35 +75,35 @@ p{margin:0}
 #rope .clip{fill:none;stroke:#8C9296;stroke-width:5}
 #rope .clip-body{fill:#A8AEB2}
 
-/* ---------- Hero ---------- */
-.hero{padding:clamp(3rem,7vw,6rem) 0 clamp(5rem,9vw,8rem)}
-.hero .wrap{display:grid;grid-template-columns:6fr 6fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
-.hero h1{font-size:clamp(2.8rem,5.8vw,5.4rem);line-height:.95}
-.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+/* ---------- Hero: full-bleed photo, muted, text over it ---------- */
+.hero{position:relative;min-height:calc(100svh - 88px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:0;z-index:-2;margin:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;filter:saturate(.75) brightness(.8)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  linear-gradient(90deg, oklch(12% 0 0 / .94) 0%, oklch(12% 0 0 / .78) 38%, oklch(12% 0 0 / .35) 75%, oklch(12% 0 0 / .2) 100%),
+  linear-gradient(0deg, var(--bg) 0%, oklch(12% 0 0 / 0) 35%)}
+.hero .wrap{padding-block:clamp(4rem,10vh,8rem) clamp(3.5rem,9vh,7rem);width:min(var(--wrap), 100% - 3rem)}
+.hero-copy{max-width:640px}
+.hero h1{font-size:clamp(3.2rem,8.4vw,7.6rem);line-height:.9}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.05em}
 .hero h1 .ln>span{display:block}
-.hero-sub{margin-top:1.6rem;font-size:clamp(1.15rem,1.6vw,1.3rem);max-width:36ch;color:var(--muted-fg)}
+.hero-sub{margin-top:1.8rem;font-size:clamp(1.15rem,1.6vw,1.35rem);max-width:34ch;color:oklch(86% .02 90)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem}
-.hero-meta{margin-top:2.4rem;display:flex;gap:1.6rem;flex-wrap:wrap;font-size:.98rem;color:var(--muted-fg)}
+.hero-meta{margin-top:2.6rem;display:flex;gap:1.6rem;flex-wrap:wrap;font-size:.98rem;color:var(--muted-fg)}
 .hero-meta span{display:flex;align-items:center;gap:.5rem}
 .hero-meta svg{flex:none;color:var(--accent)}
-.hero-photo{position:relative;border-radius:24px 24px 24px 120px;overflow:hidden;aspect-ratio:4/3;background:var(--card);margin:0}
-.hero-photo img{width:100%;height:100%;object-fit:cover}
-.hero-tag{position:absolute;right:1.1rem;bottom:1.1rem;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:999px;padding:.55rem 1rem;font-size:.92rem;font-weight:600;display:flex;align-items:center;gap:.5rem}
-.hero-tag i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:block}
+.hero .btn-line{border-color:oklch(94% .02 90 / .35);backdrop-filter:blur(6px)}
 
-.js .hero .eyebrow,.js .hero-sub,.js .hero-cta,.js .hero-meta{opacity:0;transform:translateY(14px);animation:fadeup .9s var(--ease) forwards}
-.js .hero .eyebrow{animation-delay:.05s}
-.js .hero h1 .ln>span{transform:translateY(105%);animation:rise 1s var(--ease) forwards}
-.js .hero h1 .ln:nth-child(1)>span{animation-delay:.1s}
-.js .hero h1 .ln:nth-child(2)>span{animation-delay:.22s}
-.js .hero h1 .ln:nth-child(3)>span{animation-delay:.34s}
-.js .hero-sub{animation-delay:.5s}.js .hero-cta{animation-delay:.62s}.js .hero-meta{animation-delay:.74s}
-.js .hero-photo{clip-path:inset(100% 0 0 0 round 24px 24px 24px 120px);animation:unveil 1.4s var(--ease) .2s forwards}
-.js .hero-photo img{transform:scale(1.15);animation:settle 1.8s var(--ease) .2s forwards}
+.js .hero .eyebrow,.js .hero-sub,.js .hero-cta,.js .hero-meta{opacity:0;transform:translateY(16px);animation:fadeup 1.2s var(--ease) forwards}
+.js .hero .eyebrow{animation-delay:.35s}
+.js .hero h1 .ln>span{transform:translateY(105%);animation:rise 1.3s var(--ease) forwards}
+.js .hero h1 .ln:nth-child(1)>span{animation-delay:.45s}
+.js .hero h1 .ln:nth-child(2)>span{animation-delay:.58s}
+.js .hero-sub{animation-delay:.85s}.js .hero-cta{animation-delay:1s}.js .hero-meta{animation-delay:1.15s}
+.js .hero-bg img{opacity:0;transform:scale(1.12);animation:heroIn 2.8s cubic-bezier(.22,1,.36,1) forwards}
 @keyframes rise{to{transform:translateY(0)}}
 @keyframes fadeup{to{opacity:1;transform:none}}
-@keyframes unveil{to{clip-path:inset(0 0 0 0 round 24px 24px 24px 120px)}}
-@keyframes settle{to{transform:scale(1)}}
+@keyframes heroIn{to{opacity:1;transform:scale(1)}}
 
 /* ---------- Sections ---------- */
 .sec{padding-block:clamp(5rem,10vw,9rem);position:relative;border-top:1px solid var(--border)}
@@ -150,43 +150,49 @@ p{margin:0}
 .js .inset.reveal{transition-delay:.25s}
 .js .inset.reveal.in{clip-path:inset(0 0 0 0 round 12px)}
 
-/* How it's made: the loop */
-.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:start}
-.cycle{position:relative;max-width:470px;width:100%;margin-inline:auto;aspect-ratio:1}
-@media (min-width:981px){.cycle{position:sticky;top:calc(50vh - min(235px,19vw) + 44px)}}
+/* How it's made: the loop. On desktop the whole section pins in place and
+   scrolling only advances the wheel; nothing slides. */
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.how-copy h2{font-size:clamp(2rem,3.6vw,3.2rem);line-height:1}
+.how-copy>p{color:var(--muted-fg);max-width:44ch;margin:1.1rem 0 1.8rem}
+@media (min-width:981px) and (min-height:640px){
+  .how{height:320vh;padding-block:0}
+  .how .pin{position:sticky;top:88px;height:calc(100vh - 88px);display:flex;align-items:center}
+  .how .pin>.wrap{width:min(var(--wrap), 100% - 3rem)}
+}
+.cycle{position:relative;width:min(460px,64vh,100%);margin-inline:auto;aspect-ratio:1}
 .cycle svg{width:100%;height:100%;overflow:visible}
 .cycle .ring-edge{fill:none;stroke:oklch(30% .03 140);stroke-width:19}
 .cycle .ring-base{fill:none;stroke:var(--fg);stroke-width:16}
 .cycle .ring-twist{fill:none;stroke:var(--primary);stroke-width:16;stroke-dasharray:12.3 12.3}
-.cycle .ghost{opacity:.16}
+.cycle .ghost{opacity:.14}
 #bead{transform-box:view-box;transform-origin:200px 200px;will-change:transform}
 #bead .ring{fill:none;stroke:#9AA0A4;stroke-width:4}
 #bead .body{fill:#B4BABE}
-.cycle .stop{transform-box:fill-box;transform-origin:center;transition:transform .5s var(--ease)}
-.cycle .stop circle{fill:var(--bg);stroke:var(--border);stroke-width:2.5;transition:fill .4s, stroke .4s}
-.cycle .stop text{font:18px var(--display);fill:var(--muted-fg);text-anchor:middle;dominant-baseline:central;transition:fill .4s}
+.cycle .stop{transform-box:fill-box;transform-origin:center;transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.cycle .stop circle{fill:var(--bg);stroke:var(--border);stroke-width:2.5;transition:fill .9s ease, stroke .9s ease}
+.cycle .stop text{font:18px var(--display);fill:var(--muted-fg);text-anchor:middle;dominant-baseline:central;transition:fill .9s ease}
 .cycle .stop.done circle{fill:var(--secondary);stroke:var(--primary)}
 .cycle .stop.done text{fill:var(--fg)}
-.cycle .stop.on{transform:scale(1.28)}
+.cycle .stop.on{transform:scale(1.22)}
 .cycle .stop.on circle{fill:var(--accent);stroke:var(--accent)}
 .cycle .stop.on text{fill:oklch(12% 0 0)}
 .cycle-center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
 .cycle-center strong{font:clamp(1.2rem,2.2vw,1.55rem)/1.1 var(--display);text-transform:uppercase;display:block;max-width:9ch}
 .cycle-center small{display:block;font:500 .95rem var(--body);color:var(--muted-fg);margin-bottom:.4rem}
-.swap{animation:swap .55s var(--ease)}
-@keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.swap{animation:swap 1.1s cubic-bezier(.22,1,.36,1)}
+@keyframes swap{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 .steps{list-style:none;margin:0;padding:0;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.3rem 0;border-top:1px solid var(--border);cursor:default}
-@media (min-width:981px){.steps li{padding:2.6rem 0}}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.8rem 1fr;gap:1rem;padding:.95rem 0;border-top:1px solid var(--border);cursor:default}
 .steps li:last-child{border-bottom:1px solid var(--border)}
-.steps li::before{content:counter(s);font:1rem var(--display);width:2.4rem;height:2.4rem;border-radius:50%;border:2px solid var(--border);color:var(--muted-fg);display:grid;place-items:center;transition:background .4s,color .4s,border-color .4s,transform .5s var(--ease)}
-.steps li>div{transition:opacity .45s, transform .55s var(--ease)}
-.js .steps li:not(.on)>div{opacity:.45}
-.steps li.on>div{transform:translateX(8px)}
+.steps li::before{content:counter(s);font:.95rem var(--display);width:2.2rem;height:2.2rem;border-radius:50%;border:2px solid var(--border);color:var(--muted-fg);display:grid;place-items:center;transition:background .9s ease,color .9s ease,border-color .9s ease,transform 1.1s cubic-bezier(.22,1,.36,1)}
+.steps li>div{transition:opacity .9s ease, transform 1.1s cubic-bezier(.22,1,.36,1)}
+.js .steps li:not(.on)>div{opacity:.4}
+.steps li.on>div{transform:translateX(6px)}
 .steps li.done::before{background:var(--secondary);border-color:var(--primary);color:var(--fg)}
-.steps li.on::before{background:var(--accent);border-color:var(--accent);color:oklch(12% 0 0);transform:scale(1.12)}
-.steps h3{font-size:1.15rem;line-height:1.3}
-.steps p{color:var(--muted-fg);margin-top:.3rem;font-size:1.05rem}
+.steps li.on::before{background:var(--accent);border-color:var(--accent);color:oklch(12% 0 0);transform:scale(1.1)}
+.steps h3{font-size:1.05rem;line-height:1.3}
+.steps p{color:var(--muted-fg);margin-top:.2rem;font-size:1rem;line-height:1.5}
 
 /* Shop: two leashes */
 .products{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.25rem,3vw,2.5rem)}
@@ -279,11 +285,11 @@ label.field{display:flex;flex-direction:column;gap:.45rem;font-size:.95rem;font-
 
 /* ---------- Responsive ---------- */
 @media (max-width:980px){
-  .hero .wrap,.sec-head,.f-strong,.f-grip,.how-grid,.order-grid,.about-grid,.contact-card{grid-template-columns:1fr}
+  .sec-head,.f-strong,.f-grip,.how-grid,.order-grid,.about-grid,.contact-card{grid-template-columns:1fr}
   .f-grip .photo-pair{order:-1}
   .f-recycle,.f-takeback{grid-column:1 / -1}
   .summary{position:relative;top:0}
-  .hero-photo{order:-1}
+  .hero::before{background:linear-gradient(0deg, var(--bg) 0%, oklch(12% 0 0 / .82) 45%, oklch(12% 0 0 / .55) 100%)}
   .inset{right:.75rem;width:38%}
   .inset-left{left:.75rem}
 }
@@ -346,10 +352,11 @@ label.field{display:flex;flex-direction:column;gap:.45rem;font-size:.95rem;font-
 <main id="main">
   <!-- HERO -->
   <section class="hero" id="top">
+    <figure class="hero-bg"><img src="img/hero.jpg" width="2400" height="1521" alt="" fetchpriority="high"></figure>
     <div class="wrap">
-      <div>
+      <div class="hero-copy">
         <span class="eyebrow">Recyclable dog leashes</span>
-        <h1><span class="ln"><span>Walk</span></span><span class="ln"><span>with</span></span><span class="ln"><span>purpose</span></span></h1>
+        <h1><span class="ln"><span>Walk with</span></span><span class="ln"><span>purpose</span></span></h1>
         <p class="hero-sub">Braided dog leashes made from recycled materials. When yours retires, we turn it into a new one.</p>
         <div class="hero-cta">
           <a class="btn btn-fill" href="#shop">Shop leashes</a>
@@ -360,10 +367,6 @@ label.field{display:flex;flex-direction:column;gap:.45rem;font-size:.95rem;font-
           <span><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.3 6-10a6 6 0 0 0-12 0c0 4.7 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="8" r="2.2" fill="currentColor"/></svg>Made in Singapore</span>
         </div>
       </div>
-      <figure class="hero-photo">
-        <img src="img/spiral.jpg" width="1600" height="1200" alt="A red braided LoopE leash coiled on grey felt, with a wrapped handle loop and a silver clip." fetchpriority="high">
-        <figcaption class="hero-tag"><i></i>Braided from rescued fabric</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -377,7 +380,7 @@ label.field{display:flex;flex-direction:column;gap:.45rem;font-size:.95rem;font-
 
       <div class="features">
         <article class="feat f-strong">
-          <div class="photo-pair"><div class="feat-photo reveal"><img src="img/taut.jpg" width="1600" height="900" loading="lazy" alt="A red-and-white LoopE leash pulled taut as a curly-coated dog leans toward another dog on a city pavement."></div><div class="inset reveal"><img src="img/clips.jpg" width="900" height="1200" loading="lazy" alt="Three red LoopE leashes hanging side by side, each ending in a wrapped join and a metal clip."></div></div>
+          <div class="photo-pair"><div class="feat-photo reveal"><img src="img/taut.jpg" width="1600" height="873" loading="lazy" alt="A red-and-white LoopE leash pulled taut as a curly-coated dog leans toward another dog on a city pavement."></div><div class="inset reveal"><img src="img/clips.jpg" width="1400" height="1285" loading="lazy" alt="Three red LoopE leashes hanging side by side, each ending in a wrapped join and a metal clip."></div></div>
           <div>
             <h3>Built strong</h3>
             <p class="lede">Tested for pullers, big dogs and daily adventures.</p>
@@ -391,7 +394,7 @@ label.field{display:flex;flex-direction:column;gap:.45rem;font-size:.95rem;font-
             <p class="lede">Soft handles that are easy on your hands.</p>
             <p class="body">Padded, ergonomic handles stay comfortable on long walks and help prevent rope burn when the leash suddenly pulls.</p>
           </div>
-          <div class="photo-pair"><div class="feat-photo reveal"><img src="img/samoyed.jpg" width="1600" height="900" loading="lazy" alt="A fluffy white dog out on an evening walk along the waterfront, held on a red-and-white LoopE leash."></div><div class="inset inset-left reveal"><img src="img/handle.jpg" width="976" height="1200" loading="lazy" alt="Close-up of a LoopE handle: red braid with a firm black cord wrap where the hand rests."></div></div>
+          <div class="photo-pair"><div class="feat-photo reveal"><img src="img/samoyed.jpg" width="1600" height="864" loading="lazy" alt="A fluffy white dog out on an evening walk along the waterfront, held on a red-and-white LoopE leash."></div><div class="inset inset-left reveal"><img src="img/handle.jpg" width="1100" height="1352" loading="lazy" alt="Close-up of a LoopE handle: red braid with a firm black cord wrap where the hand rests."></div></div>
         </article>
 
         <article class="feat f-recycle">
@@ -399,7 +402,7 @@ label.field{display:flex;flex-direction:column;gap:.45rem;font-size:.95rem;font-
           <h3>Fully recyclable</h3>
           <p class="lede">Made from recycled materials, and recyclable again.</p>
           <p class="body">Every strand starts life as something that was thrown away. When a leash wears out, we break it down and remake it into new gear.</p>
-          <div class="swatch"><div class="feat-photo reveal"><img src="img/lineup.jpg" width="1600" height="1200" loading="lazy" alt="LoopE leashes laid out on a stone ledge: white, red-and-white and charcoal braids with metal clips."></div></div>
+          <div class="swatch"><div class="feat-photo reveal"><img src="img/lineup.jpg" width="1600" height="912" loading="lazy" alt="LoopE leashes laid out on a stone ledge: white, red-and-white and charcoal braids with metal clips."></div></div>
         </article>
 
         <article class="feat f-takeback">
@@ -414,13 +417,21 @@ label.field{display:flex;flex-direction:column;gap:.45rem;font-size:.95rem;font-
   </section>
 
   <!-- HOW -->
-  <section class="sec" id="how" data-rope>
-    <div class="wrap">
-      <div class="sec-head">
-        <div><span class="eyebrow">How it's made</span><h2>A leash that comes back around</h2></div>
-        <p>Nothing about a LoopE leash is single-use. Here's the loop every one of them travels.</p>
-      </div>
-      <div class="how-grid">
+  <section class="sec how" id="how" data-rope>
+    <div class="pin">
+      <div class="wrap how-grid">
+        <div class="how-copy">
+          <span class="eyebrow">How it's made</span>
+          <h2>A leash that comes back around</h2>
+          <p>Nothing about a LoopE leash is single-use. Here's the loop every one of them travels.</p>
+          <ol class="steps" id="steps">
+            <li data-label="Collect"><div><h3>Collect</h3><p>We gather discarded materials from local suppliers, before they reach landfill or the ocean.</p></div></li>
+            <li data-label="Clean"><div><h3>Clean</h3><p>Everything is cleaned and prepared so it can become fresh fibre.</p></div></li>
+            <li data-label="Weave"><div><h3>Weave</h3><p>The fibres are braided into strong, soft leashes and fitted with metal clips.</p></div></li>
+            <li data-label="Walk"><div><h3>Walk</h3><p>You and your dog put it to work, rain or shine, every day.</p></div></li>
+            <li data-label="Loop back"><div><h3>Loop back</h3><p>When it's worn out, send it back. We recycle it into new gear and the loop starts again.</p></div></li>
+          </ol>
+        </div>
         <div class="cycle">
           <svg viewBox="0 0 400 400" aria-hidden="true">
             <defs>
@@ -430,18 +441,11 @@ label.field{display:flex;flex-direction:column;gap:.45rem;font-size:.95rem;font-
             </defs>
             <g class="ghost"><circle class="ring-edge" cx="200" cy="200" r="150"/><circle class="ring-base" cx="200" cy="200" r="150"/><circle class="ring-twist" cx="200" cy="200" r="150"/></g>
             <g mask="url(#ringMask)"><circle class="ring-edge" cx="200" cy="200" r="150"/><circle class="ring-base" cx="200" cy="200" r="150"/><circle class="ring-twist" cx="200" cy="200" r="150"/></g>
+            <g id="bead"><rect class="body" x="193" y="44" width="14" height="19" rx="5"/><circle class="ring" cx="200" cy="37" r="7.5"/></g>
             <g id="stops"></g>
-            <g id="bead"><rect class="body" x="192" y="22" width="16" height="22" rx="6"/><circle class="ring" cx="200" cy="14" r="9"/></g>
           </svg>
           <div class="cycle-center"><div id="cycleText"><small id="cycleNum">Step 1 of 5</small><strong id="cycleLabel">Collect</strong></div></div>
         </div>
-        <ol class="steps" id="steps">
-          <li data-label="Collect"><div><h3>Collect</h3><p>We gather discarded materials from local suppliers, before they reach landfill or the ocean.</p></div></li>
-          <li data-label="Clean"><div><h3>Clean</h3><p>Everything is cleaned and prepared so it can become fresh fibre.</p></div></li>
-          <li data-label="Weave"><div><h3>Weave</h3><p>The fibres are braided into strong, soft leashes and fitted with metal clips.</p></div></li>
-          <li data-label="Walk"><div><h3>Walk</h3><p>You and your dog put it to work, rain or shine, every day.</p></div></li>
-          <li data-label="Loop back"><div><h3>Loop back</h3><p>When it's worn out, send it back. We recycle it into new gear and the loop starts again.</p></div></li>
-        </ol>
       </div>
     </div>
   </section>
@@ -455,7 +459,7 @@ label.field{display:flex;flex-direction:column;gap:.45rem;font-size:.95rem;font-
       </div>
       <div class="products">
         <article class="product">
-          <div class="feat-photo reveal"><img src="img/clips.jpg" width="900" height="1200" loading="lazy" alt="Red braided LoopE leashes hanging side by side, each with a wrapped join and metal clip."></div>
+          <div class="feat-photo reveal"><img src="img/clips.jpg" width="1400" height="1285" loading="lazy" alt="Red braided LoopE leashes hanging side by side, each with a wrapped join and metal clip."></div>
           <div class="product-body">
             <h3>Short leash</h3>
             <p class="len">Under 2 m. For city walks and close control.</p>
@@ -464,7 +468,7 @@ label.field{display:flex;flex-direction:column;gap:.45rem;font-size:.95rem;font-
           </div>
         </article>
         <article class="product">
-          <div class="feat-photo reveal"><img src="img/spiral-angle.jpg" width="1200" height="1600" loading="lazy" alt="A long red LoopE leash coiled on felt, the padded handle loop in the foreground."></div>
+          <div class="feat-photo reveal"><img src="img/spiral-angle.jpg" width="1400" height="1830" loading="lazy" alt="A long red LoopE leash coiled on felt, the padded handle loop in the foreground."></div>
           <div class="product-body">
             <h3>Long leash</h3>
             <p class="len">Over 2 m. For parks, trails and room to roam.</p>
@@ -713,7 +717,7 @@ label.field{display:flex;flex-direction:column;gap:.45rem;font-size:.95rem;font-
   function cycleTick() {
     cRaf = 0;
     const d = angTarget - ang;
-    ang = Math.abs(d) < .05 ? angTarget : ang + d * .12;
+    ang = Math.abs(d) < .04 ? angTarget : ang + d * .045;
     drawCycle();
     if (ang !== angTarget) cRaf = requestAnimationFrame(cycleTick);
   }
@@ -722,11 +726,20 @@ label.field{display:flex;flex-direction:column;gap:.45rem;font-size:.95rem;font-
     if (reduce) { ang = angTarget; drawCycle(); }
     else if (!cRaf) cRaf = requestAnimationFrame(cycleTick);
   }
+  const how = $('#how'), pin = $('#how .pin');
   function cycleFromScroll() {
     if (hold) return;
-    const r = list.getBoundingClientRect();
-    if (r.bottom < -200 || r.top > innerHeight + 200) return;
-    const p = (innerHeight * .55 - r.top) / r.height * N - .5;
+    let p;
+    if (getComputedStyle(pin).position === 'sticky') {
+      // pinned: progress through the tall section, with a short rest at each end
+      const r = how.getBoundingClientRect();
+      const run = how.offsetHeight - innerHeight;
+      p = Math.max(0, Math.min(1, (-r.top / run - .06) / .88)) * (N - 1);
+    } else {
+      const r = list.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      p = (innerHeight * .55 - r.top) / r.height * N - .5;
+    }
     aimCycle(p * STEP);
   }
   steps.forEach((li, i) => {
@@ -738,6 +751,7 @@ label.field{display:flex;flex-direction:column;gap:.45rem;font-size:.95rem;font-
     li.addEventListener('blur', () => { hold = false; cycleFromScroll(); });
   });
   addEventListener('scroll', cycleFromScroll, { passive: true });
+  addEventListener('resize', cycleFromScroll);
   drawCycle(); cycleFromScroll();
 
   /* ---------- order form ---------- */
